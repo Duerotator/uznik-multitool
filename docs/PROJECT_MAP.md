@@ -51,8 +51,11 @@
 - `account_cleanup.py` — очистка привязок и браузерного состояния при удалении.
 - `app/modules/resumable_jobs.py`, `local_backup.py` — возобновляемые пакеты
   и зашифрованные копии; секция `Tasks / Backups`, руководство `docs/RECOVERY.md`.
-- `app/modules/giveaway_service.py`, `raffle_*.py`, `captcha_support.py`
-  — desktop-участие в розыгрышах и поддержка ручных/OCR капч.
+- `app/modules/giveaway_service.py`, `raffle_*.py`, `tuberg_*.py`
+  (`tuberg_service.py`, `tuberg_transport.py`, `tuberg_captcha.py`,
+  `tuberg_pow.py`), `captcha_support.py` — desktop-участие в розыгрышах
+  (включая Mini App `Tuberg` через `RequestWebView` / `RequestSimpleWebView`
+  в `telegram_client.py`) и поддержка ручных/OCR капч.
 - `app/modules/marketapp_*.py` (`marketapp_catalog.py`, `marketapp_credentials.py`,
   `marketapp_browser.py`, `marketapp_rentals.py`), `rent_orchestrator.py` — локальный
   каталог подарков и юзернеймов MarketApp, выделенное хранилище токена и возобновляемый

@@ -24,6 +24,7 @@ PROVIDER_LABELS: dict[str, str] = {
     "bestrandom": "@BestRandom_bot",
     "fastgiveaway": "@FastGiveawaysBot",
     "randombeast": "@randombeast_bot",
+    "tuberg": "Tuberg miniapp",
 }
 
 _ALIASES = {
@@ -36,6 +37,7 @@ _ALIASES = {
     "fast-giveaway": "fastgiveaway",
     "randombeast": "randombeast",
     "random-beast": "randombeast",
+    "tuberg": "tuberg",
 }
 
 log = logging.getLogger("giveaway")
@@ -83,6 +85,8 @@ def detect_giveaway_provider(source: str, detail: dict[str, Any] | None = None) 
 
     for label, value in candidates:
         folded = value.lower()
+        if "tuberg" in folded:
+            return "tuberg", label
         if "fastgiveawaysbot" in folded or "contest_join*captcha*" in folded:
             return "fastgiveaway", label
         if "bestrandom_bot" in folded or "bestrandombot" in folded:
@@ -240,6 +244,9 @@ class GiveawayService:
         if provider == "randombeast":
             from modules.raffle_randombeast import RandomBeastService
             return RandomBeastService(self.config)
+        if provider == "tuberg":
+            from modules.tuberg_service import TubergService
+            return TubergService(self.config)
         raise ValueError(f"Unsupported giveaway provider: {provider}")
 
     def _first_account(self) -> AccountRecord | None:

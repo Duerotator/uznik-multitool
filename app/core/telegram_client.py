@@ -891,6 +891,17 @@ class AccountClient(ABC):
     ) -> dict[str, str]:
         raise NotImplementedError
 
+    async def request_webview_button(
+        self,
+        bot: str,
+        url: str,
+        *,
+        peer: str | None = None,
+        platform: str = "android",
+        start_param: str = "",
+    ) -> dict[str, str]:
+        raise NotImplementedError
+
     async def request_callback_answer(
         self,
         chat: str | int,
@@ -1842,6 +1853,65 @@ class PyrogramAccountClient(AccountClient):
         if not url:
             raise RuntimeError("RequestAppWebView returned empty url")
         return {"url": url, **parse_webapp_url(url)}
+
+    async def request_simple_web_view(
+        self,
+        bot: str,
+        url: str,
+        *,
+        platform: str = "android",
+    ) -> dict[str, str]:
+        from pyrogram import raw
+
+        bot_peer = await self.client.resolve_peer(bot)
+
+        def _invoke():
+            try:
+                return self.client.invoke(
+                    raw.functions.messages.RequestSimpleWebView(
+                        bot=bot_peer, url=url, platform=platform, write_allowed=True
+                    )
+                )
+            except TypeError:
+                return self.client.invoke(
+                    raw.functions.messages.RequestSimpleWebView(bot=bot_peer, url=url, platform=platform)
+                )
+
+        result = await self._with_flood_wait(_invoke)
+        out_url = str(getattr(result, "url", "") or "")
+        if not out_url:
+            raise RuntimeError("RequestSimpleWebView returned empty url")
+        return {"url": out_url, **parse_webapp_url(out_url)}
+
+    async def request_webview_button(
+        self,
+        bot: str,
+        url: str,
+        *,
+        peer: str | None = None,
+        platform: str = "android",
+        start_param: str = "",
+    ) -> dict[str, str]:
+        """Эмуляция нажатия web_app-кнопки: messages.RequestWebView -> tgWebAppData."""
+        from pyrogram import raw
+
+        bot_peer = await self.client.resolve_peer(bot)
+        peer_ref = await self.client.resolve_peer(peer or bot)
+        result = await self._with_flood_wait(
+            lambda: self.client.invoke(
+                raw.functions.messages.RequestWebView(
+                    peer=peer_ref,
+                    bot=bot_peer,
+                    platform=platform,
+                    url=url or None,
+                    start_param=start_param or "",
+                )
+            )
+        )
+        url_out = str(getattr(result, "url", "") or "")
+        if not url_out:
+            raise RuntimeError("RequestWebView returned empty url")
+        return {"url": url_out, **parse_webapp_url(url_out)}
 
     async def request_callback_answer(
         self,
@@ -3151,6 +3221,36 @@ class TelethonAccountClient(AccountClient):
         if not url:
             raise RuntimeError("RequestAppWebView returned empty url")
         return {"url": url, **parse_webapp_url(url)}
+
+    async def request_webview_button(
+        self,
+        bot: str,
+        url: str,
+        *,
+        peer: str | None = None,
+        platform: str = "android",
+        start_param: str = "",
+    ) -> dict[str, str]:
+        """Эмуляция нажатия web_app-кнопки: RequestWebViewRequest -> tgWebAppData."""
+        from telethon.tl.functions.messages import RequestWebViewRequest
+
+        bot_entity = await self.client.get_input_entity(bot)
+        peer_entity = await self.client.get_input_entity(peer or bot)
+        result = await self._with_flood_wait(
+            lambda: self.client(
+                RequestWebViewRequest(
+                    peer=peer_entity,
+                    bot=bot_entity,
+                    platform=platform,
+                    url=url or None,
+                    start_param=start_param or "",
+                )
+            )
+        )
+        url_out = str(getattr(result, "url", "") or "")
+        if not url_out:
+            raise RuntimeError("RequestWebView returned empty url")
+        return {"url": url_out, **parse_webapp_url(url_out)}
 
     async def request_callback_answer(
         self,

@@ -81,6 +81,12 @@
   сохранение сессий frozen-аккаунтов, защита от перезаписи `WalletTg`,
   fail-closed VPN-шлюз, парсинг писем/SpamBot и `SecretVault`).
 - `test_giveaway_service.py` — распознавание провайдеров розыгрышей и участие.
+- `test_tuberg_service.py`, `test_tuberg_deeplink.py`, `test_tuberg_daily.py`,
+  `test_tuberg_transport.py`, `test_tuberg_captcha.py`, `test_tuberg_pow.py` —
+  автономная проверка провайдера `tuberg` (разбор app/deep-ссылок и регистрация в
+  `giveaway_service.py`, HTTP-транспорт миниаппа через `MockTransport`, ежедневный
+  жетон и сбор ссылок условий поста, синтетические проверки `tuberg_captcha` и
+  `tuberg_pow` без обращения к внешним сервисам).
 - `test_passkey_restore.py` — восстановление сессий через Passkey и область выборки.
 - `test_profile_apply.py` — применение профилей, рецепты, привязки и публикации историй.
 - `test_financial_vault.py`, `test_financial_backup.py` — шифрование DPAPI, контекст

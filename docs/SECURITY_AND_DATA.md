@@ -60,7 +60,7 @@ CLI-администрирование доступно через `scripts/mana
 | IMAP / POP3 | Логин и пароль выбранному почтовому серверу по TLS; читаются сообщения для получения кода, отправка почты не используется |
 | HTTP inbox | Адрес ящика, параметры поиска кода и настроенный токен вашему inbox API |
 | AI-диалоги | Настроенному AI-провайдеру отправляются запрос, контекст диалога и имена участников; не включайте функцию для конфиденциальных чатов |
-| Розыгрыши / Mini Apps | Сайтам выбранного розыгрыша передаются данные Telegram WebApp и запросы участия; это сторонние сервисы, не только Telegram |
+| Розыгрыши / Mini Apps | Сайтам выбранного розыгрыша (`raffle_*.py`, `tuberg_*.py`) передаются данные Telegram WebApp (`tgWebAppData` через `RequestAppWebView`/`RequestWebView`) и запросы участия без сессий и паролей аккаунта; это сторонние сервисы, не только Telegram |
 | Внешний OCR | При использовании SolveCaptcha передаются изображение капчи и API-ключ этому сервису; локальный OCR не требует этого ключа |
 | TON / WalletTg / TonCenter | Публичные запросы чтения/эмуляции/отправки BOC на `toncenter.com` / `testnet.toncenter.com` (только публичные адреса и подписанные внешние сообщения; сид-фраза остаётся локальной); для нативных переводов mainnet нужны явные флаги `TGB_FINANCE_ENABLE_NATIVE=1` и `TGB_FINANCE_ENABLE_MAINNET=1` |
 | MarketApp | При явном подтверждении чтение каталога подарков/юзернеймов и подготовка транзакций аренды (`pay`/`extend`/`cancel`/`tonconnect`) на `api.marketapp.org` с токеном из выделенного vault или `MARKETAPP_API_TOKEN` |
@@ -93,7 +93,7 @@ CLI-администрирование доступно через `scripts/mana
 - `app/core/config.py`, `app/core/project_layout.py` — настройки и пути данных.
 - `app/modules/direct_access.py`, `session_onboarding.py` — браузер и авторизация.
 - `app/modules/email_inbox.py`, `email_mailbox.py` — чтение почтовых кодов.
-- `app/modules/ai_companion.py`, `raffle_*.py`, `vpn_gateway.py` — внешние интеграции.
+- `app/modules/ai_companion.py`, `raffle_*.py`, `tuberg_*.py`, `vpn_gateway.py` — внешние интеграции.
 - `app/modules/financial_vault.py`, `wallet_tg_codec.py`, `wallet_x.py`, `money_*.py`, `marketapp_*.py`, `rent_orchestrator.py` — финансы, Master Wallet X и MarketApp.
 - `.github/workflows/` — команды публичных проверок (Bandit, TruffleHog, pip/npm аудит, CodeQL, тесты) и подготовки релиза.
 
