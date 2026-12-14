@@ -33,6 +33,6 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: none
-      - uses: github/codeql-action/analyze@7999b86c43a865dc79d8923397f35af22de63401 # v4
+      - uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # v4
         with:
           category: /language:${{ matrix.language }}
